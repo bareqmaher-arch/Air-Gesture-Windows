@@ -1,0 +1,26 @@
+# Compressed files
+*.rar
+*.zip
+*.7z
+
+# Android version
+android/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+env/
+.env
+
+# IDE files
+.vscode/
+.idea/
+
+# Windows
+Thumbs.db
+Desktop.ini
