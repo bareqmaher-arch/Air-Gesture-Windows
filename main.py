@@ -15,6 +15,7 @@ from PIL import Image, ImageTk
 import threading
 import time
 import ctypes
+import webbrowser
 
 pyautogui.FAILSAFE = False
 pyautogui.PAUSE = 0
@@ -88,7 +89,7 @@ class GesturesAir:
         self.root.attributes("-alpha", 0.93)
         self.root.resizable(False, False)
 
-        WIN_W, WIN_H = 360, 330
+        WIN_W, WIN_H = 360, 355
         sw = self.root.winfo_screenwidth()
         sh = self.root.winfo_screenheight()
         self.root.geometry(f"{WIN_W}x{WIN_H}+{sw - WIN_W - 20}+{sh - WIN_H - 60}")
@@ -144,6 +145,21 @@ class GesturesAir:
                  text="1 finger = next reel ▲     2 fingers = prev reel ▼",
                  fg="#444455", bg="#0d0d0d",
                  font=("Segoe UI", 8)).pack(pady=4)
+
+        # Copyright footer
+        frow = tk.Frame(self.root, bg="#0a0a0a", height=24)
+        frow.pack(fill="x", side="bottom")
+        frow.pack_propagate(False)
+
+        lbl_copy = tk.Label(frow,
+                            text="© Bareq Maher  |  github.com/bareqmaher-arch",
+                            fg="#334455", bg="#0a0a0a",
+                            font=("Segoe UI", 7), cursor="hand2")
+        lbl_copy.pack(pady=5)
+        lbl_copy.bind("<Button-1>",
+                      lambda _: webbrowser.open("https://github.com/bareqmaher-arch"))
+        lbl_copy.bind("<Enter>", lambda _: lbl_copy.config(fg="#00aaff"))
+        lbl_copy.bind("<Leave>", lambda _: lbl_copy.config(fg="#334455"))
 
         self.root.protocol("WM_DELETE_WINDOW", self.quit)
         self.root.after(200, self._patch_hwnd)
